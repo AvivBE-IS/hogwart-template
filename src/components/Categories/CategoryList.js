@@ -1,18 +1,21 @@
-import React from 'react';
-import CategoryCard from './CategoryCard';
+import React from "react";
+import { Link } from "react-router-dom";
+import CategoryCard from "./CategoryCard";
 
 const CategoryList = ({ categories }) => {
   return (
     <div className="category-list">
-        {/* add link to each of these */}
-        <CategoryCard id="potions" categoryData={categories[0]} />
-        <CategoryCard id="charms" categoryData={categories[1]} />
-
-      {categories.slice(2).map(category => (
+      {categories.map((category, idx) => (
+        <Link
+          key={category.id || idx}
+          to={`/wiki/${category.routeLink}`}
+          style={{ textDecoration: "none" }}
+        >
           <CategoryCard categoryData={category} />
-        ))}
+        </Link>
+      ))}
     </div>
   );
-}
+};
 
 export default CategoryList;
